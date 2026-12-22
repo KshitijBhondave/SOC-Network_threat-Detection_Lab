@@ -1,3 +1,4 @@
+HEAD
 # DNS Tunnel & Port Scan IDS
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
@@ -373,3 +374,7 @@ policies. See [SECURITY.md](SECURITY.md).
 ## License
 
 MIT License. See [LICENSE](LICENSE).
+
+# SOC-Network_threat-Detection_Lab
+SOC-focused Python IDS lab detecting DNS tunneling, port scans and SYN floods with MITRE ATT&amp;CK mapping, Splunk HEC integration, incident reports and false-positive analysis.
+ origin/main
