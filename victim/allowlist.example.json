@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "src_ip": "10.0.0.20",
+      "category": "DNS_TUNNEL",
+      "qname_suffix": "cdn.example.net",
+      "max_score": 4.0,
+      "reason": "Known telemetry/CDN endpoint in demo pcap (false positive example)"
+    }
+  ]
+}

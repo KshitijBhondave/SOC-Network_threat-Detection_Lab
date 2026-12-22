@@ -1,0 +1,106 @@
+{
+  "title": "DNS Tunnel & Port Scan IDS",
+  "uid": "dns-ids",
+  "version": 2,
+  "schemaVersion": 39,
+  "tags": ["ids", "security", "soc"],
+  "time": { "from": "now-6h", "to": "now" },
+  "refresh": "30s",
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total alerts",
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 0 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT COUNT(*) AS value FROM alerts" }, "format": "table" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "P1 / P2 urgent alerts",
+      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 0 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT COUNT(*) AS value FROM alerts WHERE priority IN ('P1','P2')" }, "format": "table" }
+      ],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 1 } ] } } }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Allowlist suppressions",
+      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 0 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT COUNT(*) AS value FROM suppressions" }, "format": "table" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "piechart",
+      "title": "Alerts by severity",
+      "gridPos": { "h": 5, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT severity AS metric, COUNT(*) AS value FROM alerts GROUP BY severity" }, "format": "table" }
+      ],
+      "options": { "legend": { "show": true }, "pieType": "donut" },
+      "fieldConfig": { "defaults": { "mappings": [] } }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Alerts over time",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT datetime(ts,'unixepoch','localtime') AS time, COUNT(*) AS alerts FROM alerts GROUP BY time ORDER BY time" }, "format": "time_series" }
+      ],
+      "fieldConfig": { "defaults": { "custom": { "drawStyle": "bars" } } }
+    },
+    {
+      "id": 6,
+      "type": "barchart",
+      "title": "Top alert sources",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT src_ip AS metric, COUNT(*) AS value FROM alerts GROUP BY src_ip ORDER BY value DESC LIMIT 10" }, "format": "table" }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Latest alerts (severity / priority / ATT&CK)",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 13 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT datetime(ts,'unixepoch','localtime') AS time, ts_iso, priority, severity, risk, category, src_ip, dst_ip, mitre_id, mitre_technique, score, detail FROM alerts ORDER BY id DESC LIMIT 100" }, "format": "table" }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "MITRE ATT&CK coverage",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 21 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT mitre_id, mitre_technique, mitre_tactic, COUNT(*) AS alerts FROM alerts WHERE mitre_id IS NOT NULL GROUP BY mitre_id, mitre_technique, mitre_tactic ORDER BY alerts DESC" }, "format": "table" }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Allowlist suppressions (false-positive tuning)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 21 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT time, category, src_ip, score, reason, detail FROM suppressions ORDER BY id DESC LIMIT 50" }, "format": "table" }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "DNS queries by entropy (tunnel candidates)",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 29 },
+      "targets": [
+        { "refId": "A", "query": { "rawSql": "SELECT datetime(ts,'unixepoch','localtime') AS time, src_ip, qname, qtype, entropy FROM dns_queries ORDER BY entropy DESC LIMIT 50" }, "format": "table" }
+      ]
+    }
+  ]
+}

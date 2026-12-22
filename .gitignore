@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# IDS runtime artifacts
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+*.pcap
+*.pcapng
+*.jsonl
+alerts*.json
+hec*.json
+report*.html
+incidents*.html
+incidents*.md
+fp_analysis.md
+fp_analysis.json
+allowlist.json
+tunnel_data.bin
+received_data.bin
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
