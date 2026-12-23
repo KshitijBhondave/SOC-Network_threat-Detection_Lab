@@ -1,5 +1,5 @@
 HEAD
-# DNS Tunnel & Port Scan IDS
+# SOC Based Network_recon_threat_Detection_Lab
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-stdlib--only-2ea44f)
